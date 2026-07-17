@@ -4,6 +4,7 @@ import { db } from "./db/mysql/mysql.connection.js";
 import { registerUser } from "./modules/auth/auth.service.js";
 import { authRouter } from "./modules/auth/auth.router.js";
 import { errorHandler } from "./common/middleware/error-handler.js";
+import { blogRouter } from "./modules/blog/blog.router.js";
 
 const app = express();
 
@@ -19,24 +20,15 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/blogs", blogRouter);
 
 app.use(errorHandler);
 
 async function startServer() {
   try {
     await db.query("SELECT 1");
-
     console.log("Database connection successful.");
-
-    // const user = await registerUser({
-    //     name: "Test name",
-    //     email: "Test email",
-    //     password: "passcode123"
-    // }) 
-
-    // console.log(user);
     
-
     app.listen(env.port, () => {
       console.log(`Server listening on port: ${env.port}`);
     });

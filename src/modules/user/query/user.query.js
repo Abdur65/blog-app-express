@@ -12,7 +12,7 @@ const findById = `
 
 const createUser = `
     INSERT INTO users (name, email, password_hash) 
-    VALUES (?, ?, ?)
+    VALUES (?, ?, ?);
 `
 
 export const queries = {

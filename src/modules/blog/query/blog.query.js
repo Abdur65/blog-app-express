@@ -38,27 +38,27 @@ const findBlogById = `
 
 const updateBlogTitle = `
     UPDATE blogs
-    SET title = ?,
+    SET title = ?
     WHERE id = ?;
 `
 
 const updateBlogContent = `
     UPDATE blogs
-    SET content = ?,
+    SET content = ?
     WHERE id = ?;
 `
 
-const updateBlog = `
+const updateBlogTitleAndContent = `
     UPDATE blogs
     SET 
         title = ?,
-        content = ?,
+        content = ?
     WHERE id = ?;
 `
 
 const deleteBlog = `
     DELETE FROM blogs
-    WHERE id = ?
+    WHERE id = ?;
 `
 
 export const blogQueries = {

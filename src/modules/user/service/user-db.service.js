@@ -35,16 +35,3 @@ export async function createUser({ name, email, passwordHash }) {
 
   return results.insertId;
 }
-
-
-
-// {
-//   fieldCount: 0,
-//   affectedRows: 1,
-//   insertId: 0,
-//   serverStatus: 34,
-//   warningCount: 0,
-//   message: '',
-//   protocol41: true,
-//   changedRows: 0
-// }

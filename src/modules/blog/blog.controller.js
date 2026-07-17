@@ -6,18 +6,11 @@ import {
   updateBlog as updateBlogService,
 } from "./blog.service.js";
 
-import {
-  validateBlogId,
-  validateCreateBlogInput,
-  validateUpdateBlogInput,
-} from "./blog.validation.js";
-
 export async function createBlog(req, res, next) {
   try {
-    const blogData = validateCreateBlogInput(req.body);
 
     const blog = await createBlogService({
-      ...blogData,
+      ...req.validated.body,
       authorId: req.auth.userId,
     });
 
@@ -51,9 +44,7 @@ export async function getBlogs(req, res, next) {
 
 export async function getBlogById(req, res, next) {
   try {
-    const blogId = validateBlogId(req.params.id);
-
-    const blog = await getBlogByIdService(blogId);
+    const blog = await getBlogByIdService(req.validated.params.id);
 
     return res.status(200).json({
       success: true,
@@ -69,13 +60,10 @@ export async function getBlogById(req, res, next) {
 
 export async function updateBlog(req, res, next) {
   try {
-    const blogId = validateBlogId(req.params.id);
-    const updates = validateUpdateBlogInput(req.body);
-
     const blog = await updateBlogService({
-      blogId,
+      blogId: req.validated.params.id,
       userId: req.auth.userId,
-      updates,
+      updates: req.validated.body,
     });
 
     return res.status(200).json({
@@ -92,10 +80,8 @@ export async function updateBlog(req, res, next) {
 
 export async function deleteBlog(req, res, next) {
   try {
-    const blogId = validateBlogId(req.params.id);
-
     await deleteBlogService({
-      blogId,
+      blogId: req.validated.params.id,
       userId: req.auth.userId,
     });
 

@@ -33,7 +33,7 @@ export async function findAllBlogs() {
   if (rows && rows.length > 0) {
     return rows;
   } else {
-    return null;
+    return [];
   }
 }
 

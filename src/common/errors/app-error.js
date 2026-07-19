@@ -1,8 +1,8 @@
 export class AppError extends Error {
-    constructor(message, statusCode) {
-        super(message);
+  constructor(message, statusCode) {
+    super(message);
 
-        this.name = "AppError"
-        this.statusCode = statusCode
-    }
+    this.name = 'AppError';
+    this.statusCode = statusCode;
+  }
 }

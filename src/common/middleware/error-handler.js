@@ -1,10 +1,10 @@
-import { AppError } from "../errors/app-error.js";
+import { AppError } from '../errors/app-error.js';
 
 export function errorHandler(error, req, res, next) {
   if (error instanceof AppError) {
     return res.status(error.statusCode).json({
       success: false,
-      message: error.message
+      message: error.message,
     });
   }
 
@@ -12,6 +12,6 @@ export function errorHandler(error, req, res, next) {
 
   return res.status(500).json({
     success: false,
-    message: "Internal server error"
+    message: 'Internal server error',
   });
 }

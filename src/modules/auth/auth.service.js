@@ -1,12 +1,12 @@
-import bcrypt from "bcrypt";
-import { AppError } from "../../common/errors/app-error.js";
-import { generateAccessToken } from "./auth-token.service.js";
+import bcrypt from 'bcrypt';
+import { AppError } from '../../common/errors/app-error.js';
+import { generateAccessToken } from './auth-token.service.js';
 import {
   createUser,
   findUserByEmail,
   findUserById,
-} from "../user/service/user-db.service.js";
-import { SALT_ROUNDS } from "../../constants/constants.js";
+} from '../user/service/user-db.service.js';
+import { SALT_ROUNDS } from '../../constants/constants.js';
 
 class AuthService {
   constructor(userRepository = {}) {
@@ -24,7 +24,7 @@ class AuthService {
     const userExists = await this.findUserByEmail(cleanedEmail);
 
     if (userExists) {
-      throw new AppError("Email is already registered", 409);
+      throw new AppError('Email is already registered', 409);
     }
 
     const passwordHash = await this.bcrypt.hash(password, SALT_ROUNDS);
@@ -48,7 +48,7 @@ class AuthService {
     const user = await this.findUserByEmail(cleanedEmail);
 
     if (!user) {
-      throw new AppError("Invalid email or password", 401);
+      throw new AppError('Invalid email or password', 401);
     }
 
     const passwordMatches = await this.bcrypt.compare(
@@ -57,7 +57,7 @@ class AuthService {
     );
 
     if (!passwordMatches) {
-      throw new AppError("Invalid email or password", 401);
+      throw new AppError('Invalid email or password', 401);
     }
 
     const safeUser = {
@@ -78,7 +78,7 @@ class AuthService {
     const user = await this.findUserById(userId);
 
     if (!user) {
-      throw new AppError("Authenticated user no longer exists", 401);
+      throw new AppError('Authenticated user no longer exists', 401);
     }
 
     return user;

@@ -1,4 +1,4 @@
-import { userService } from "./auth.service.js";
+import { userService } from './auth.service.js';
 
 class AuthController {
   constructor(userService) {
@@ -14,7 +14,7 @@ class AuthController {
 
       return res.status(201).json({
         success: true,
-        message: "User registered successfully",
+        message: 'User registered successfully',
         data: {
           user,
         },
@@ -30,7 +30,7 @@ class AuthController {
 
       return res.status(200).json({
         success: true,
-        message: "Log in successful",
+        message: 'Log in successful',
         result,
       });
     } catch (error) {
@@ -44,7 +44,7 @@ class AuthController {
 
       res.status(200).json({
         success: true,
-        message: "Current user retireved successfully",
+        message: 'Current user retireved successfully',
         data: {
           user,
         },

@@ -4,7 +4,7 @@ const createBlog = `
     content,
     author_id)
     VALUES (?, ?, ?);
-`
+`;
 
 const findAllBlogs = `
     SELECT 
@@ -19,7 +19,7 @@ const findAllBlogs = `
     INNER JOIN users
     ON users.id=blogs.author_id
     ORDER BY blogs.created_at DESC, blogs.id DESC;
-`
+`;
 
 const findBlogById = `
     SELECT 
@@ -34,19 +34,19 @@ const findBlogById = `
     INNER JOIN users
     ON users.id=blogs.author_id
     WHERE blogs.id = ?;
-`
+`;
 
 const updateBlogTitle = `
     UPDATE blogs
     SET title = ?
     WHERE id = ?;
-`
+`;
 
 const updateBlogContent = `
     UPDATE blogs
     SET content = ?
     WHERE id = ?;
-`
+`;
 
 const updateBlogTitleAndContent = `
     UPDATE blogs
@@ -54,19 +54,19 @@ const updateBlogTitleAndContent = `
         title = ?,
         content = ?
     WHERE id = ?;
-`
+`;
 
 const deleteBlog = `
     DELETE FROM blogs
     WHERE id = ?;
-`
+`;
 
 export const blogQueries = {
-    createBlog,
-    findAllBlogs,
-    findBlogById,
-    updateBlogTitle,
-    updateBlogContent,
-    updateBlogTitleAndContent,
-    deleteBlog
-}
+  createBlog,
+  findAllBlogs,
+  findBlogById,
+  updateBlogTitle,
+  updateBlogContent,
+  updateBlogTitleAndContent,
+  deleteBlog,
+};

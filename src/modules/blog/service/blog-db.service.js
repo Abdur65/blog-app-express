@@ -1,6 +1,6 @@
-import { blogQueries } from "../query/blog.query.js";
-import { db } from "../../../db/mysql/mysql.connection.js";
-import { queries } from "../../user/query/user.query.js";
+import { blogQueries } from '../query/blog.query.js';
+import { db } from '../../../db/mysql/mysql.connection.js';
+import { queries } from '../../user/query/user.query.js';
 
 export async function createBlogRecord({ title, content, authorId }) {
   const query = blogQueries.createBlog;

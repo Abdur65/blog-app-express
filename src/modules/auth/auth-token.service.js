@@ -1,6 +1,6 @@
-import jwt from "jsonwebtoken";
-import { env } from "../../config/env.config.js";
-import { AppError } from "../../common/errors/app-error.js";
+import jwt from 'jsonwebtoken';
+import { env } from '../../config/env.config.js';
+import { AppError } from '../../common/errors/app-error.js';
 
 export function generateAccessToken(user) {
   const payload = {
@@ -17,6 +17,6 @@ export function verifyAccessToken(token) {
   try {
     return jwt.verify(token, env.jwt.secret);
   } catch (error) {
-    throw new AppError("Invalid or expired token", 401);
+    throw new AppError('Invalid or expired token', 401);
   }
 }

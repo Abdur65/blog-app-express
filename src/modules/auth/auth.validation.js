@@ -1,6 +1,5 @@
 import { AppError } from "../../common/errors/app-error.js";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { EMAIL_PATTERN } from "../../constants/constants.js";
 
 export function validateRegistrationInput(input) {
   if (!input || typeof input !== "object") {

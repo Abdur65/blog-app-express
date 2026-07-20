@@ -1,0 +1,23 @@
+info:
+  name: blog-update
+  type: http
+
+http:
+  method: PATCH
+  url: http://localhost:3000/api/blogs/3
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Third attempt to update title",
+        "content": "This content has been updated twice."
+      }
+  auth:
+    type: bearer
+    token: your_token
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

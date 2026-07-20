@@ -1,0 +1,16 @@
+info:
+  name: blog-delete
+  type: http
+
+http:
+  method: DELETE
+  url: http://localhost:3000/api/blogs/4
+  auth:
+    type: bearer
+    token: your_token
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

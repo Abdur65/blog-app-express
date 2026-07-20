@@ -1,8 +1,8 @@
-import { userService } from './auth.service.js';
+import { authService } from './auth.service.js';
 
 class AuthController {
-  constructor(userService) {
-    this.userService = userService;
+  constructor(authService) {
+    this.authService = authService;
     this.register = this.register.bind(this);
     this.login = this.login.bind(this);
     this.getMe = this.getMe.bind(this);
@@ -10,7 +10,7 @@ class AuthController {
 
   async register(req, res, next) {
     try {
-      const user = await this.userService.registerUser(req.validated.body);
+      const user = await this.authService.registerUser(req.validated.body);
 
       return res.status(201).json({
         success: true,
@@ -26,7 +26,7 @@ class AuthController {
 
   async login(req, res, next) {
     try {
-      const result = await this.userService.loginUser(req.validated.body);
+      const result = await this.authService.loginUser(req.validated.body);
 
       return res.status(200).json({
         success: true,
@@ -40,7 +40,7 @@ class AuthController {
 
   async getMe(req, res, next) {
     try {
-      const user = await this.userService.getCurrentUser(req.auth.userId);
+      const user = await this.authService.getCurrentUser(req.auth.userId);
 
       res.status(200).json({
         success: true,
@@ -55,5 +55,5 @@ class AuthController {
   }
 }
 
-export const authController = new AuthController(userService);
+export const authController = new AuthController(authService);
 export { AuthController };

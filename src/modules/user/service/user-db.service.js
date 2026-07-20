@@ -1,5 +1,5 @@
-import { queries } from "../query/user.query.js";
-import { db } from "../../../db/mysql/mysql.connection.js";
+import { queries } from '../query/user.query.js';
+import { db } from '../../../db/mysql/mysql.connection.js';
 
 export async function findUserByEmail(email) {
   const query = queries.findByEmail;

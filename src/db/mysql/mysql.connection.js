@@ -1,5 +1,5 @@
-import mysql from 'mysql2/promise'
-import {env} from '../../config/env.config.js'
+import mysql from 'mysql2/promise';
+import { env } from '../../config/env.config.js';
 
 export const db = mysql.createPool({
   host: env.database.host,
@@ -10,5 +10,5 @@ export const db = mysql.createPool({
 
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0
+  queueLimit: 0,
 });

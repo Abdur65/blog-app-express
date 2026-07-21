@@ -9,11 +9,11 @@ import {
 
 class BlogService {
   constructor(blogRepository = {}) {
-    this.createBlogRecord = blogRepository.createBlogRecord || createBlogRecord;
-    this.deleteBlogRecord = blogRepository.deleteBlogRecord || deleteBlogRecord;
-    this.findAllBlogs = blogRepository.findAllBlogs || findAllBlogs;
-    this.findBlogById = blogRepository.findBlogById || findBlogById;
-    this.updateBlogRecord = blogRepository.updateBlogRecord || updateBlogRecord;
+    this.createBlogRecord = createBlogRecord;
+    this.deleteBlogRecord = deleteBlogRecord;
+    this.findAllBlogs = findAllBlogs;
+    this.findBlogById = findBlogById;
+    this.updateBlogRecord = updateBlogRecord;
   }
 
   async createBlog({ title, content, authorId }) {

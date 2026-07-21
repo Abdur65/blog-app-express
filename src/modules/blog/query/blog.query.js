@@ -1,11 +1,11 @@
-const createBlog = `
+const CREATE_BLOG = `
     INSERT INTO blogs (title, content, author_id, author_uuid)
     SELECT ?, ?, id, uuid
     FROM users
     WHERE uuid = ?;
   `;
 
-const findAllBlogs = `
+const FIND_ALL_BLOGS = `
     SELECT
       blogs.id,
       blogs.title,
@@ -20,7 +20,7 @@ const findAllBlogs = `
     ORDER BY blogs.created_at DESC, blogs.id DESC;
   `;
 
-const findBlogById = `
+const FIND_BLOG_BY_ID = `
     SELECT
       blogs.id,
       blogs.title,
@@ -35,19 +35,19 @@ const findBlogById = `
     WHERE blogs.id = ?;
   `;
 
-const updateBlogTitle = `
+const UPDATE_BLOG_TITLE = `
     UPDATE blogs
     SET title = ?
     WHERE id = ?;
   `;
 
-const updateBlogContent = `
+const UPDATE_BLOG_CONTENT = `
     UPDATE blogs
     SET content = ?
     WHERE id = ?;
   `;
 
-const updateBlogTitleAndContent = `
+const UPDATE_BLOG_TITLE_AND_CONTENT = `
     UPDATE blogs
     SET
       title = ?,
@@ -55,17 +55,17 @@ const updateBlogTitleAndContent = `
     WHERE id = ?;
   `;
 
-const deleteBlog = `
+const DELETE_BLOG = `
     DELETE FROM blogs
     WHERE id = ?;
   `;
 
-export const blogQueries = {
-  createBlog,
-  findAllBlogs,
-  findBlogById,
-  updateBlogTitle,
-  updateBlogContent,
-  updateBlogTitleAndContent,
-  deleteBlog,
+export const blogQuery = {
+  CREATE_BLOG,
+  FIND_ALL_BLOGS,
+  FIND_BLOG_BY_ID,
+  UPDATE_BLOG_TITLE,
+  UPDATE_BLOG_CONTENT,
+  UPDATE_BLOG_TITLE_AND_CONTENT,
+  DELETE_BLOG,
 };

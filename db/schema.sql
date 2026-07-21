@@ -20,7 +20,7 @@ CREATE TABLE `blogs` (
   `title` varchar(255) NOT NULL,
   `content` text NOT NULL,
   `author_id` int unsigned NOT NULL,
-  `author_uuid` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `author_uuid` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
@@ -52,7 +52,7 @@ CREATE TABLE `schema_migrations` (
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `users` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `uuid` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `uuid` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `name` varchar(100) NOT NULL,
   `email` varchar(255) NOT NULL,
   `password_hash` varchar(255) NOT NULL,
@@ -86,5 +86,6 @@ CREATE TABLE `users` (
 LOCK TABLES `schema_migrations` WRITE;
 INSERT INTO `schema_migrations` (version) VALUES
   ('20260720164533'),
-  ('20260720174537');
+  ('20260720174537'),
+  ('20260721070821');
 UNLOCK TABLES;

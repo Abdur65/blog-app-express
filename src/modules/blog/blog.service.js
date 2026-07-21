@@ -23,6 +23,10 @@ class BlogService {
       authorId,
     });
 
+    if (!blogId) {
+      throw new AppError('Authenticated user no longer exists', 401);
+    }
+
     const blog = await this.findBlogById(blogId);
 
     if (!blog) {

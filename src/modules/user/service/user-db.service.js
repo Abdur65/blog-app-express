@@ -7,31 +7,22 @@ export async function findUserByEmail(email) {
   const response = await db.execute(query, [email]);
   const rows = response[0];
 
-  if (rows && rows.length > 0) {
-    return rows[0]; // Return the first record
-  } else {
-    return null;
-  }
+  return rows.length > 0 ? rows[0] : null;
 }
 
-export async function findUserById(id) {
-  const query = queries.findById;
+export async function findUserByUuid(uuid) {
+  const query = queries.findByUuid;
 
-  const response = await db.execute(query, [id]);
+  const response = await db.execute(query, [uuid]);
   const rows = response[0];
 
-  if (rows && rows.length > 0) {
-    return rows[0]; // Return the first record
-  } else {
-    return null;
-  }
+  return rows.length > 0 ? rows[0] : null;
 }
 
-export async function createUser({ name, email, passwordHash }) {
+export async function createUser({ id, name, email, passwordHash }) {
   const query = queries.createUser;
 
-  const response = await db.execute(query, [name, email, passwordHash]);
-  const results = response[0];
+  await db.execute(query, [id, name, email, passwordHash]);
 
-  return results.insertId;
+  return id;
 }

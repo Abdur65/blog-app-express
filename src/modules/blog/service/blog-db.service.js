@@ -1,18 +1,16 @@
-import { blogQueries } from '../query/blog.query.js';
+import { blogQuery } from '../query/blog.query.js';
 import { db } from '../../../db/mysql/mysql.connection.js';
 
 export async function createBlogRecord({ title, content, authorId }) {
-  const [result] = await db.execute(blogQueries.createBlog, [
-    title,
-    content,
-    authorId,
-  ]);
+  const query = blogQuery.CREATE_BLOG;
+
+  const [result] = await db.execute(query, [title, content, authorId]);
 
   return result.affectedRows === 1 ? result.insertId : null;
 }
 
 export async function findBlogById(blogId) {
-  const query = blogQueries.findBlogById;
+  const query = blogQuery.FIND_BLOGS_BY_ID;
 
   const response = await db.execute(query, [blogId]);
   const rows = response[0];
@@ -25,7 +23,7 @@ export async function findBlogById(blogId) {
 }
 
 export async function findAllBlogs() {
-  const query = blogQueries.findAllBlogs;
+  const query = blogQuery.FIND_ALL_BLOGS;
 
   const response = await db.execute(query);
   const rows = response[0];
@@ -47,13 +45,13 @@ export async function updateBlogRecord(blogId, updates) {
   let values;
 
   if (hasTitle && hasContent) {
-    query = blogQueries.updateBlogTitleAndContent;
+    query = blogQuery.UPDATE_BLOG_TITLE_AND_CONTENT;
     values = [title, content, blogId];
   } else if (hasTitle) {
-    query = blogQueries.updateBlogTitle;
+    query = blogQuery.UPDATE_BLOG_TITLE;
     values = [title, blogId];
   } else if (hasContent) {
-    query = blogQueries.updateBlogContent;
+    query = blogQuery.UPDATE_BLOG_CONTENT;
     values = [content, blogId];
   }
 
@@ -64,7 +62,7 @@ export async function updateBlogRecord(blogId, updates) {
 }
 
 export async function deleteBlogRecord(blogId) {
-  const query = blogQueries.deleteBlog;
+  const query = blogQuery.DELETE_BLOG;
 
   const response = await db.execute(query, [blogId]);
   const result = response[0];

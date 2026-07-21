@@ -10,10 +10,10 @@ import { SALT_ROUNDS } from '../../constants/constants.js';
 import { randomUUID } from 'node:crypto';
 
 class AuthService {
-  constructor(userRepository = {}) {
-    this.createUser = userRepository.createUser || createUser;
-    this.findUserByEmail = userRepository.findUserByEmail || findUserByEmail;
-    this.findUserByUuid = userRepository.findUserByUuid || findUserByUuid;
+  constructor() {
+    this.createUser = createUser;
+    this.findUserByEmail = findUserByEmail;
+    this.findUserByUuid = findUserByUuid;
     this.bcrypt = bcrypt;
     this.generateAccessToken = generateAccessToken;
   }

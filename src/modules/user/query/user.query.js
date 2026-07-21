@@ -1,4 +1,4 @@
-const findByEmail = `
+const FIND_BY_EMAIL = `
     SELECT
       uuid AS id,
       name,
@@ -9,7 +9,7 @@ const findByEmail = `
     FROM users
     WHERE email = ?;
   `;
-const findByUuid = `
+const FIND_BY_UUID = `
     SELECT
       uuid AS id,
       name,
@@ -20,13 +20,13 @@ const findByUuid = `
     WHERE uuid = ?;
   `;
 
-const createUser = `
+const CREATE_USER = `
     INSERT INTO users (uuid, name, email, password_hash)
     VALUES (?, ?, ?, ?);
 `;
 
-export const queries = {
-  findByEmail,
-  findByUuid,
-  createUser,
+export const userQuery = {
+  FIND_BY_EMAIL,
+  FIND_BY_UUID,
+  CREATE_USER,
 };

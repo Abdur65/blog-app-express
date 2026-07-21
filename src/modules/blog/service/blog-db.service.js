@@ -1,14 +1,14 @@
 import { blogQueries } from '../query/blog.query.js';
 import { db } from '../../../db/mysql/mysql.connection.js';
-import { queries } from '../../user/query/user.query.js';
 
 export async function createBlogRecord({ title, content, authorId }) {
-  const query = blogQueries.createBlog;
+  const [result] = await db.execute(blogQueries.createBlog, [
+    title,
+    content,
+    authorId,
+  ]);
 
-  const response = await db.execute(query, [title, content, authorId]);
-  const results = response[0];
-
-  return results.insertId;
+  return result.affectedRows === 1 ? result.insertId : null;
 }
 
 export async function findBlogById(blogId) {

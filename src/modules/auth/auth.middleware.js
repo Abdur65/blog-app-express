@@ -1,6 +1,9 @@
 import { AppError } from '../../common/errors/app-error.js';
 import { verifyAccessToken } from './auth-token.service.js';
 
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export function authenticate(req, res, next) {
   try {
     const authorizationHeader = req.headers.authorization;
@@ -19,10 +22,9 @@ export function authenticate(req, res, next) {
     }
 
     const payload = verifyAccessToken(token);
+    const userId = payload.sub;
 
-    const userId = Number(payload.sub);
-
-    if (!Number.isInteger(userId) || userId <= 0) {
+    if (typeof userId !== 'string' || !UUID_PATTERN.test(userId)) {
       throw new AppError('Invalid access token', 401);
     }
 

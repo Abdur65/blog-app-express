@@ -1,22 +1,32 @@
 const findByEmail = `
-    SELECT id, name, email, password_hash AS passwordHash, created_at AS createdAt, updated_at AS updatedAt
+    SELECT
+      uuid AS id,
+      name,
+      email,
+      password_hash AS passwordHash,
+      created_at AS createdAt,
+      updated_at AS updatedAt
     FROM users
     WHERE email = ?;
-`;
-
-const findById = `
-    SELECT id, name, email, created_at AS createdAt, updated_at AS updatedAt
+  `;
+const findByUuid = `
+    SELECT
+      uuid AS id,
+      name,
+      email,
+      created_at AS createdAt,
+      updated_at AS updatedAt
     FROM users
-    WHERE id = ?;
-`;
+    WHERE uuid = ?;
+  `;
 
 const createUser = `
-    INSERT INTO users (name, email, password_hash) 
-    VALUES (?, ?, ?);
+    INSERT INTO users (uuid, name, email, password_hash)
+    VALUES (?, ?, ?, ?);
 `;
 
 export const queries = {
   findByEmail,
-  findById,
+  findByUuid,
   createUser,
 };

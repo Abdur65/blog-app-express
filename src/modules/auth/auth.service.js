@@ -4,15 +4,16 @@ import { generateAccessToken } from './auth-token.service.js';
 import {
   createUser,
   findUserByEmail,
-  findUserById,
+  findUserByUuid,
 } from '../user/service/user-db.service.js';
 import { SALT_ROUNDS } from '../../constants/constants.js';
+import { randomUUID } from 'node:crypto';
 
 class AuthService {
   constructor(userRepository = {}) {
     this.createUser = userRepository.createUser || createUser;
     this.findUserByEmail = userRepository.findUserByEmail || findUserByEmail;
-    this.findUserById = userRepository.findUserById || findUserById;
+    this.findUserByUuid = userRepository.findUserByUuid || findUserByUuid;
     this.bcrypt = bcrypt;
     this.generateAccessToken = generateAccessToken;
   }
@@ -20,6 +21,7 @@ class AuthService {
   async registerUser({ name, email, password }) {
     const cleanedEmail = email.trim().toLowerCase();
     const cleanedName = name.trim();
+    const userId = randomUUID();
 
     const userExists = await this.findUserByEmail(cleanedEmail);
 
@@ -29,7 +31,8 @@ class AuthService {
 
     const passwordHash = await this.bcrypt.hash(password, SALT_ROUNDS);
 
-    const userId = await this.createUser({
+    await this.createUser({
+      id: userId,
       name: cleanedName,
       email: cleanedEmail,
       passwordHash,
@@ -75,7 +78,7 @@ class AuthService {
   }
 
   async getCurrentUser(userId) {
-    const user = await this.findUserById(userId);
+    const user = await this.findUserByUuid(userId);
 
     if (!user) {
       throw new AppError('Authenticated user no longer exists', 401);
